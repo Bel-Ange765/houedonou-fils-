@@ -209,8 +209,8 @@ function HeroArtwork() {
   return (
     <div className="hero-artwork">
       <img
-        src="/images/accueil-equipe-medicale.png"
-        alt="Équipe soignante réunie autour d'un professionnel de santé"
+        src="/images/accueil-conformite-numerique.png"
+        alt="Équipe travaillant sur la digitalisation, la protection des données et la conformité"
         className="hero-image"
       />
     </div>
