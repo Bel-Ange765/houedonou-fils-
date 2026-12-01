@@ -932,11 +932,11 @@
   }
 
   .primary-navigation > a:not(.nav-cta) {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .primary-navigation .nav-dropdown > summary {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .nav-cta {
@@ -954,18 +954,18 @@
   }
 
   .primary-navigation > a:not(.nav-cta) {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .primary-navigation .nav-dropdown > summary {
-    font-size: 12px;
+    font-size: 14px;
     white-space: normal;
   }
 
   .nav-cta {
     gap: 6px;
     padding-inline: 8px;
-    font-size: 11px;
+    font-size: 13px;
   }
 }
 
@@ -987,7 +987,7 @@
 
   .primary-navigation > a:not(.nav-cta) {
     display: flex;
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .intro-grid,
@@ -1039,7 +1039,7 @@
 
   .primary-navigation .nav-dropdown > summary {
     padding: 11px 0;
-    font-size: 14px;
+    font-size: 16px;
     white-space: normal;
   }
 
@@ -1059,7 +1059,7 @@
   .primary-navigation .nav-submenu a {
     padding: 10px 12px;
     border-left: 1px solid var(--border-subtle);
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .site-footer {
