@@ -1,0 +1,13 @@
+{
+  "rewrites": [
+    { "source": "/a-propos", "destination": "/index.html" },
+    { "source": "/expertises", "destination": "/index.html" },
+    { "source": "/conformite-apdp", "destination": "/index.html" },
+    { "source": "/conformite-ars", "destination": "/index.html" },
+    { "source": "/archives-ged", "destination": "/index.html" },
+    { "source": "/formations", "destination": "/index.html" },
+    { "source": "/sante", "destination": "/index.html" },
+    { "source": "/faq", "destination": "/index.html" },
+    { "source": "/contact", "destination": "/index.html" }
+  ]
+}
