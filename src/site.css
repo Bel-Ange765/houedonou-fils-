@@ -170,6 +170,7 @@
 
 .hero-image {
   border-radius: 0;
+  filter: contrast(1.06) saturate(1.03);
 }
 
 .intro-section,
@@ -1078,7 +1079,7 @@
 
   .hero-artwork {
     width: 100%;
-    max-width: 340px;
+    max-width: 620px;
   }
 
   .hero-image {

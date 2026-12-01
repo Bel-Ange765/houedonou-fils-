@@ -167,7 +167,7 @@
 
 .hero-artwork {
   width: 100%;
-  max-width: 520px;
+  max-width: 620px;
   min-width: 0;
   margin: 0 auto;
   display: flex;
@@ -347,13 +347,13 @@
 
   min-height: min(670px, calc(100svh - 91px));
 
-  grid-template-columns: minmax(0, 1fr) minmax(370px, 0.83fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(420px, 1.1fr);
 
   align-items: center;
 
-  gap: clamp(30px, 8vw, 120px);
+  gap: clamp(24px, 5vw, 72px);
 
-  padding: 76px clamp(36px, 11vw, 168px) 90px clamp(36px, 12.5vw, 192px);
+  padding: 76px clamp(30px, 8vw, 112px) 90px;
 }
 
 .hero-copy {
@@ -628,57 +628,21 @@
 
   position: relative;
 
-  width: min(100%, 444px);
+  width: min(100%, 620px);
+
+  max-width: 620px;
 
   justify-self: end;
 
-  aspect-ratio: 0.84;
+  aspect-ratio: 1.97;
 
-  overflow: visible;
+  overflow: hidden;
 
-  border-radius: 48% 48% 5px 5px;
+  border-radius: 12px;
 
-  background:
+  background: #f4f4f8;
 
-    radial-gradient(ellipse at 50% 40%, rgba(87, 107, 98, 0.35), transparent 49%),
-
-    linear-gradient(147deg, #2426bd 2%, #111318 54%, #111318 100%);
-
-  box-shadow: 0 30px 75px rgba(17, 19, 24, 0.13);
-
-}
-
-
-
-.hero-artwork::before {
-
-  position: absolute;
-
-  inset: 14px;
-
-  border: 1px solid rgba(255, 255, 255, 0.12);
-
-  border-radius: inherit;
-
-  content: "";
-
-}
-
-
-
-.hero-artwork::after {
-
-  position: absolute;
-
-  inset: 0;
-
-  border-radius: inherit;
-
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.045), transparent 42%);
-
-  content: "";
-
-  pointer-events: none;
+  box-shadow: 0 20px 48px rgba(17, 19, 24, 0.16);
 
 }
 
@@ -1760,11 +1724,11 @@
 
   .hero {
 
-    grid-template-columns: minmax(0, 1fr) minmax(310px, 0.83fr);
+    grid-template-columns: minmax(0, 0.9fr) minmax(360px, 1.1fr);
 
-    gap: 45px;
+    gap: 32px;
 
-    padding-inline: 8%;
+    padding-inline: 6%;
 
   }
 
@@ -2003,7 +1967,8 @@
 
 
   .hero-artwork {
-    width: min(84%, 400px);
+    width: min(100%, 620px);
+    max-width: 620px;
     justify-self: center;
 
   }
@@ -2283,7 +2248,8 @@
 
 
   .hero-artwork {
-    width: min(100%, 320px);
+    width: 100%;
+    max-width: 620px;
 
   }
 
