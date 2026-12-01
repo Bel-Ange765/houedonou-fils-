@@ -15,6 +15,153 @@ const routes = {
   "/sante": "health",
   "/faq": "faq",
   "/contact": "contact",
+  "/mentions-legales": "legal",
+  "/politique-confidentialite": "privacy",
+  "/cgu": "terms",
+  "/cgv": "sales",
+  "/gestion-cookies": "cookies",
+};
+
+const legalPages = {
+  legal: {
+    title: "Mentions légales",
+    intro:
+      "Les informations ci-dessous identifient l’éditeur et l’hébergeur du site. Les éléments signalés « À compléter » nécessitent les renseignements officiels de la structure.",
+    sections: [
+      {
+        title: "Éditeur du site",
+        paragraphs: [
+          "HOUEDONOU & FILS — structure éditrice du site.",
+          "Adresse du siège : Lot 47 Akonaboè, Porto-Novo, entre la place de l’Unité et le commissariat du 5e arrondissement.",
+          "Responsable de la publication : GBENOU HABIB TODEGNON ISAAC MAWUNAN.",
+        ],
+      },
+      {
+        title: "Contact",
+        paragraphs: [
+          `E-mail : ${contactEmail}`,
+          "Téléphone : 0161614747",
+        ],
+      },
+      {
+        title: "Hébergement",
+        paragraphs: [
+          "Hébergeur : Hostinger.",
+          "Dénomination juridique et adresse de l’hébergeur : À compléter à partir des informations du contrat d’hébergement.",
+        ],
+      },
+    ],
+  },
+  privacy: {
+    title: "Politique de confidentialité",
+    intro:
+      "Cette page décrit les informations saisies dans le formulaire de contact et leur transmission telle qu’elle est mise en œuvre sur le site.",
+    sections: [
+      {
+        title: "Informations concernées",
+        paragraphs: [
+          "Le formulaire peut contenir le nom, le prénom, l’adresse e-mail, le domaine de la demande et le message. Le téléphone et l’organisation sont facultatifs.",
+        ],
+      },
+      {
+        title: "Utilisation et transmission",
+        paragraphs: [
+          "Ces informations servent à préparer une demande de contact. Le formulaire ouvre l’application de messagerie de l’utilisateur avec un e-mail prérempli ; le site ne transmet ni ne conserve lui-même les données saisies.",
+          `Les données ne sont transmises à HOUEDONOU & FILS que si l’utilisateur choisit d’envoyer l’e-mail à ${contactEmail}. Le traitement et la durée de conservation des messages reçus par la structure sont à compléter.`,
+        ],
+      },
+      {
+        title: "Base juridique, conservation et droits",
+        paragraphs: [
+          "Base juridique du traitement des demandes reçues, durée de conservation, modalités d’exercice des droits et autorité compétente : À compléter par HOUEDONOU & FILS selon les règles applicables.",
+          `Pour toute question relative à cette politique, vous pouvez écrire à ${contactEmail}.`,
+        ],
+      },
+      {
+        title: "Cookies",
+        paragraphs: [
+          "Le code actuel du site ne configure aucun outil de mesure d’audience ou de publicité. Consultez la page « Gestion des cookies » pour les informations disponibles et les moyens de contrôle dans votre navigateur.",
+        ],
+      },
+    ],
+  },
+  terms: {
+    title: "Conditions générales d’utilisation",
+    intro:
+      "Les présentes informations concernent l’accès au site HOUEDONOU & FILS, qui présente les activités de la structure et permet de préparer une demande de contact.",
+    sections: [
+      {
+        title: "Utilisation du site",
+        paragraphs: [
+          "L’utilisateur s’engage à utiliser le site conformément aux lois et règlements applicables et à ne pas perturber son fonctionnement.",
+          "Le site ne propose pas de création de compte ni de dépôt public de contenu.",
+        ],
+      },
+      {
+        title: "Contenus et disponibilité",
+        paragraphs: [
+          "Titularité des contenus, conditions de réutilisation, modalités de disponibilité du site et limites de responsabilité : À compléter par HOUEDONOU & FILS.",
+        ],
+      },
+      {
+        title: "Droit applicable",
+        paragraphs: [
+          "Droit applicable et modalités de règlement des différends : À compléter par HOUEDONOU & FILS.",
+        ],
+      },
+    ],
+  },
+  sales: {
+    title: "Conditions générales de vente",
+    intro:
+      "Les informations commerciales ci-dessous restent à préciser par HOUEDONOU & FILS. Le site ne comporte pas de commande ni de paiement en ligne.",
+    sections: [
+      {
+        title: "Offres et tarifs",
+        paragraphs: [
+          "Le site présente des prestations et des formations. Les modalités de commande, la confirmation des disponibilités, les tarifs applicables et leur traitement fiscal sont à compléter et à confirmer avant tout engagement.",
+        ],
+      },
+      {
+        title: "Commande et paiement",
+        paragraphs: [
+          "Procédure de commande, moyens et échéances de paiement, conditions d’acceptation d’une commande : À compléter.",
+        ],
+      },
+      {
+        title: "Réalisation, annulation et réclamation",
+        paragraphs: [
+          "Modalités de réalisation des prestations et formations, règles d’annulation ou de report, remboursements et traitement des réclamations : À compléter.",
+        ],
+      },
+      {
+        title: "Droit applicable",
+        paragraphs: [
+          "Droit applicable et modalités de règlement des différends commerciaux : À compléter par HOUEDONOU & FILS.",
+        ],
+      },
+    ],
+  },
+  cookies: {
+    title: "Gestion des cookies",
+    intro:
+      "Le code actuel du site ne configure aucun cookie de mesure d’audience ou de publicité.",
+    sections: [
+      {
+        title: "État actuel",
+        paragraphs: [
+          "Aucun réglage de consentement pour des cookies optionnels n’est actuellement proposé par le site. Si des outils ou cookies optionnels sont ajoutés, cette page devra être mise à jour et les choix correspondants présentés avant leur activation.",
+        ],
+      },
+      {
+        title: "Contrôle dans le navigateur",
+        paragraphs: [
+          "Vous pouvez consulter, bloquer ou supprimer les cookies depuis les paramètres de votre navigateur. Les étapes dépendent du navigateur utilisé ; consultez son aide pour les instructions correspondantes.",
+          "La présence éventuelle de cookies techniques liés à l’hébergement doit être vérifiée à partir de la configuration effective du service Hostinger.",
+        ],
+      },
+    ],
+  },
 };
 
 const expertiseAreas = [
@@ -219,6 +366,44 @@ function HeroArtwork() {
 
 function RoutePage({ page, currentPage, children }) {
   return currentPage === page ? children : null;
+}
+
+function LegalInformationPage({ page }) {
+  const content = legalPages[page];
+
+  return (
+    <section aria-labelledby="legal-page-title" className="legal-page">
+      <div className="section-shell legal-page-shell">
+        <p className="section-kicker">HOUEDONOU &amp; FILS</p>
+        <h1 id="legal-page-title">{content.title}</h1>
+        <p className="legal-page-intro">{content.intro}</p>
+        <div className="legal-sections">
+          {content.sections.map((section, index) => (
+            <section
+              aria-labelledby={`legal-section-${page}-${index}`}
+              className="legal-section"
+              key={section.title}
+            >
+              <h2 id={`legal-section-${page}-${index}`}>{section.title}</h2>
+              {section.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </section>
+          ))}
+        </div>
+        {page === "privacy" && (
+          <a className="legal-inline-link" href="/gestion-cookies">
+            Consulter la page de gestion des cookies
+          </a>
+        )}
+        {page === "cookies" && (
+          <a className="legal-inline-link" href="/politique-confidentialite">
+            Consulter la politique de confidentialité
+          </a>
+        )}
+      </div>
+    </section>
+  );
 }
 
 function App() {
@@ -809,6 +994,10 @@ function App() {
         </section>
         </RoutePage>
 
+        {["legal", "privacy", "terms", "sales", "cookies"].includes(page) && (
+          <LegalInformationPage page={page} />
+        )}
+
         {page === "not-found" && (
           <section className="intro-section">
             <div className="section-shell">
@@ -837,6 +1026,29 @@ function App() {
           <a href="/contact">Contact</a>
           <a href="/faq">FAQ</a>
         </div>
+        <nav aria-label="Réseaux sociaux" className="footer-social-links">
+          <a
+            href="https://www.facebook.com/profile.php?id=61594779686704"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Suivre HOUEDONOU &amp; FILS sur Facebook
+          </a>
+          <a
+            href="https://www.linkedin.com/search/results/companies/?keywords=Houedonou%20%26%20Fils"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Rechercher HOUEDONOU &amp; FILS sur LinkedIn
+          </a>
+        </nav>
+        <nav aria-label="Informations légales" className="footer-legal-links">
+          <a href="/mentions-legales">Mentions légales</a>
+          <a href="/politique-confidentialite">Politique de confidentialité</a>
+          <a href="/cgu">Conditions générales d’utilisation (CGU)</a>
+          <a href="/cgv">Conditions générales de vente (CGV)</a>
+          <a href="/gestion-cookies">Gestion des cookies</a>
+        </nav>
         <p className="footer-copyright">
           © {new Date().getFullYear()} HOUEDONOU &amp; FILS. Tous droits réservés.
         </p>
