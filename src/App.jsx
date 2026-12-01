@@ -4,33 +4,46 @@ import "./site.css";
 
 const contactEmail = "houedonou.fils@gmail.com";
 
+const routes = {
+  "/": "home",
+  "/a-propos": "about",
+  "/expertises": "expertises",
+  "/conformite-apdp": "apdp",
+  "/conformite-ars": "ars",
+  "/archives-ged": "archives",
+  "/formations": "training",
+  "/sante": "health",
+  "/faq": "faq",
+  "/contact": "contact",
+};
+
 const expertiseAreas = [
   {
-    id: "assistance",
+    id: "apdp",
     number: "01",
-    category: "Activité",
-    title: "Protection des données personnelles",
-    description:
-      "Accompagnement juridique et assistance pour examiner vos traitements de données personnelles et structurer votre mise en conformité.",
-    points: [
-      "Audit juridique et technique des traitements",
-      "Cartographie et registre des traitements",
-      "Mesures de sécurité adaptées",
-      "Assistance en cas de difficulté ou d’incident",
-    ],
-  },
-  {
-    id: "accompagnement",
-    number: "02",
-    category: "Accompagnement",
-    title: "Accompagnement relatif à l’ARS et à l’APDP",
+    category: "Conformité APDP",
+    title: "Accompagnement à la conformité APDP",
     description:
       "Un appui pour identifier et préparer les démarches relatives aux traitements de données personnelles auprès de l’APDP.",
     points: [
       "Analyse de la situation et des formalités applicables",
       "Accompagnement des démarches de déclaration",
       "Préparation des demandes d’autorisation",
-      "Assistance adaptée à votre activité",
+      "Conseils adaptés à votre activité",
+    ],
+  },
+  {
+    id: "ars",
+    number: "02",
+    category: "Conformité ARS",
+    title: "Accompagnement et assistance dans la conformité ARS",
+    description:
+      "Un accompagnement adapté aux besoins des établissements de santé pour organiser leurs démarches et leurs dispositifs.",
+    points: [
+      "Évaluation des besoins de l’établissement",
+      "Appui à l’organisation des démarches",
+      "Accompagnement à la mise en place de procédures adaptées",
+      "Assistance aux équipes selon les exigences applicables",
     ],
   },
   {
@@ -87,20 +100,8 @@ const courses = [
     program:
       "Loi n° 2017-20 du 20 avril 2018 portant Code du numérique en République du Bénin, cybersécurité, commerce électronique, environnement juridique du numérique au travail et blanchiment.",
     audience: "Juristes, DSI, RSSI, RH, conformité…",
-    duration: "45h",
-    price: "350.000 FCFA",
-  },
-  {
-    id: "formation-protection-sectorielle",
-    menuTitle: "Données sectorielles",
-    title: "Protection des Données dans les Secteurs Finance, Assurance et Santé",
-    description:
-      "Spécifique aux secteurs sensibles pour assurer la conformité des traitements de données financières, assurantielles et médicales, avec une forte exigence de sécurité et de conformité.",
-    program:
-      "Réglementations sectorielles, cartographie des traitements, sécurité, audit et accompagnement APDP.",
-    audience: "Juristes, DSI, RH, conformité…",
-    duration: "35h",
-    price: "300.000 FCFA",
+    duration: "25h",
+    price: "150.000 FCFA",
   },
   {
     id: "formation-droit-cybersecurite",
@@ -111,8 +112,8 @@ const courses = [
     program:
       "Intrusions, conformité, documentation sécurité, bug bounty, audit cyber et pseudonymisation.",
     audience: "Juristes, RSSI, auditeurs…",
-    duration: "70h",
-    price: "400.000 FCFA",
+    duration: "35h",
+    price: "200.000 FCFA",
   },
   {
     id: "formation-cybersecurite-donnees",
@@ -123,44 +124,38 @@ const courses = [
     program:
       "Loi n°2017-20 du 20 avril 2018 portant Code du numérique en République du Bénin, gouvernance cyber, obligations métiers, analyse de risques, plan d’actions.",
     audience: "Juristes, DSI, RH, conformité…",
-    duration: "50h",
-    price: "350.000 FCFA",
+    duration: "25h",
+    price: "150.000 FCFA",
   },
   {
     id: "formation-lcb-ft-finance",
     menuTitle: "LCB-FT — Finance",
     title: "Lutte contre le Blanchiment - Banques, Microfinances, Assurances",
-    description:
-      "Prévenir et détecter les risques de blanchiment dans les institutions financières.",
-    program:
-      "Dispositifs LCB-FT (Lutte Contre le Blanchiment de capitaux et le Financement du Terrorisme), réglementation, contrôles internes, déclaration de soupçons.",
-    audience: "Compliance, juridique, direction, audit…",
-    duration: "20h",
-    price: "250.000 FCFA",
+    description: "À programmer",
+    program: "À programmer",
+    audience: "À programmer",
+    duration: "À programmer",
+    price: "À programmer",
   },
   {
     id: "formation-lcb-ft-immobilier",
     menuTitle: "LCB-FT — Immobilier",
     title: "Lutte contre le Blanchiment - Secteur Immobilier",
-    description:
-      "Encadrer les flux financiers dans le secteur immobilier à risques.",
-    program:
-      "Obligations des professionnels, typologies de blanchiment et contrôle des opérations.",
-    audience: "Agents immo, promoteurs, juristes…",
-    duration: "20h",
-    price: "250.000 FCFA",
+    description: "À programmer",
+    program: "À programmer",
+    audience: "À programmer",
+    duration: "À programmer",
+    price: "À programmer",
   },
   {
     id: "formation-lcb-ft-juridique",
     menuTitle: "LCB-FT — Juridique",
     title: "Lutte contre le Blanchiment - Professions Juridiques (Avocats, Notaires)",
-    description:
-      "Respect du cadre réglementaire et du secret professionnel pour la lutte contre le blanchiment et le financement du terrorisme dans les professions réglementées.",
-    program:
-      "Activités concernées, déclaration de soupçon, secret professionnel et vigilance client.",
-    audience: "Avocats, notaires, conformité…",
-    duration: "20h",
-    price: "250.000 FCFA",
+    description: "À programmer",
+    program: "À programmer",
+    audience: "À programmer",
+    duration: "À programmer",
+    price: "À programmer",
   },
 ];
 
@@ -222,8 +217,16 @@ function HeroArtwork() {
   );
 }
 
+function RoutePage({ page, currentPage, children }) {
+  return currentPage === page ? children : null;
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const page = routes[window.location.pathname] ?? "not-found";
+  const visibleExpertiseAreas = page === "archives"
+    ? expertiseAreas.filter((area) => area.id === "archivage" || area.id === "ged")
+    : expertiseAreas;
 
   function closeMenu() {
     setMenuOpen(false);
@@ -254,7 +257,7 @@ function App() {
         <a
           aria-label="HOUEDONOU & FILS — accueil"
           className="brand"
-          href="#accueil"
+          href="/"
           onClick={closeMenu}
         >
           <span aria-hidden="true" className="brand-logo-crop">
@@ -281,37 +284,20 @@ function App() {
           className={`primary-navigation${menuOpen ? " is-open" : ""}`}
           id="primary-navigation"
         >
-          <a href="#a-propos" onClick={closeMenu}>À propos</a>
-          <details className="nav-dropdown">
-            <summary>Données personnelles</summary>
-            <div className="nav-submenu">
-              <a href="#accompagnement" onClick={closeMenu}>Accompagnement</a>
-              <a href="#assistance" onClick={closeMenu}>Assistance</a>
-            </div>
-          </details>
-          <a href="#archivage" onClick={closeMenu}>Archives &amp; GED</a>
-          <details className="nav-dropdown">
-            <summary>Formations</summary>
-            <div className="nav-submenu">
-              {courses.map((course) => (
-                <a
-                  aria-label={course.title}
-                  href={`#${course.id}`}
-                  key={course.id}
-                  onClick={closeMenu}
-                >
-                  {course.menuTitle}
-                </a>
-              ))}
-            </div>
-          </details>
-          <a href="#sante" onClick={closeMenu}>Santé</a>
-          <a href="#contact" onClick={closeMenu}>Contact</a>
-          <a href="#faq" onClick={closeMenu}>FAQ</a>
+          <a href="/" onClick={closeMenu}>Accueil</a>
+          <a href="/a-propos" onClick={closeMenu}>À propos</a>
+          <a href="/expertises" onClick={closeMenu}>Expertises</a>
+          <a href="/conformite-apdp" onClick={closeMenu}>Conformité APDP</a>
+          <a href="/conformite-ars" onClick={closeMenu}>Conformité ARS</a>
+          <a href="/formations" onClick={closeMenu}>Formations</a>
+          <a href="/sante" onClick={closeMenu}>Santé</a>
+          <a href="/faq" onClick={closeMenu}>FAQ</a>
+          <a href="/contact" onClick={closeMenu}>Contact</a>
         </nav>
       </header>
 
       <main>
+        <RoutePage page="home" currentPage={page}>
         <section aria-labelledby="hero-title" className="hero" id="accueil">
           <div className="hero-copy">
             <p className="eyebrow">
@@ -329,7 +315,7 @@ function App() {
               leurs pratiques.
             </p>
             <div className="hero-actions">
-              <a className="button button-dark" href="#expertises">
+              <a className="button button-dark" href="/expertises">
                 Découvrir nos expertises
                 <Icon name="arrow" />
               </a>
@@ -342,7 +328,9 @@ function App() {
           <HeroArtwork />
           <span aria-hidden="true" className="hero-index">CONSEIL — FORMATION</span>
         </section>
+        </RoutePage>
 
+        <RoutePage page="about" currentPage={page}>
         <section aria-labelledby="about-title" className="intro-section" id="a-propos">
           <div className="section-shell intro-grid">
             <div>
@@ -354,22 +342,18 @@ function App() {
             <div className="intro-copy">
               <p>
                 HOUEDONOU &amp; FILS accompagne les organisations dans leurs
-                démarches de conformité, la protection des données
-                personnelles et l’amélioration de leurs pratiques de gestion
+                démarches de conformité et l’amélioration de leurs pratiques de gestion
                 documentaire.
               </p>
               <div className="about-facts">
                 <div className="about-fact">
                   <h3>Nos domaines d’intervention</h3>
                   <p>
-                    Ils couvrent notamment
-                    l’accompagnement relatif à l’Agence de Régulation du
-                    Secteur de la Santé (ARS) et à l’Autorité de Protection
-                    des Données Personnelles (APDP), la formation à
-                    l’archivage physique et électronique, ainsi que la
-                    gestion électronique des documents. L’entreprise
-                    intervient également dans le domaine de la lutte contre
-                    le blanchiment des capitaux.
+                    Ils couvrent la conformité auprès de l’APDP, l’accompagnement
+                    des établissements de santé dans leurs démarches de conformité
+                    ARS, la formation à l’archivage physique et électronique, la
+                    gestion électronique des documents et la lutte contre le
+                    blanchiment des capitaux.
                   </p>
                 </div>
                 <div className="about-fact">
@@ -385,24 +369,125 @@ function App() {
             </div>
           </div>
         </section>
+        </RoutePage>
 
+        <RoutePage page="apdp" currentPage={page}>
+        <section aria-labelledby="apdp-title" className="expertise-section">
+          <div className="section-shell">
+            <div className="section-heading">
+              <div>
+                <p className="section-kicker">Conformité APDP</p>
+                <h2 id="apdp-title">Protéger les données personnelles de votre organisation.</h2>
+              </div>
+              <p>
+                Un accompagnement pour comprendre les démarches applicables à
+                vos traitements et préparer vos échanges avec l’APDP.
+              </p>
+            </div>
+            <div className="course-grid">
+              <article className="course-card">
+                <h3>Accompagnement et assistance</h3>
+                <p className="course-description">
+                  Nous vous aidons à examiner votre situation et à préparer les
+                  formalités nécessaires, selon les exigences applicables.
+                </p>
+                <div className="course-details">
+                  <div>
+                    <h4>Nos interventions</h4>
+                    <p>
+                      Analyse des traitements, identification des démarches à
+                      vérifier, préparation des déclarations et demandes
+                      d’autorisation, et assistance adaptée à votre activité.
+                    </p>
+                  </div>
+                  <div>
+                    <h4>Une démarche adaptée</h4>
+                    <p>
+                      Chaque accompagnement est défini selon la situation de
+                      l’organisation et les indications de l’autorité compétente.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+        </RoutePage>
+
+        <RoutePage page="ars" currentPage={page}>
+        <section aria-labelledby="ars-title" className="expertise-section">
+          <div className="section-shell">
+            <div className="section-heading">
+              <div>
+                <p className="section-kicker">Conformité ARS</p>
+                <h2 id="ars-title">Accompagnement et assistance des établissements de santé.</h2>
+              </div>
+              <p>
+                Un appui adapté à l’activité de chaque établissement et aux
+                exigences applicables à sa situation.
+              </p>
+            </div>
+            <div className="course-grid">
+              <article className="course-card">
+                <h3>Accompagnement</h3>
+                <p className="course-description">
+                  Nous aidons l’établissement à faire le point sur ses besoins
+                  et à organiser ses démarches de conformité auprès de l’ARS.
+                </p>
+                <div className="course-details">
+                  <div>
+                    <h4>Selon vos besoins</h4>
+                    <p>
+                      État des lieux, identification des actions à conduire et
+                      accompagnement dans la mise en place de procédures adaptées.
+                    </p>
+                  </div>
+                </div>
+              </article>
+              <article className="course-card">
+                <h3>Assistance</h3>
+                <p className="course-description">
+                  Un soutien pratique aux équipes pour structurer et suivre
+                  les dispositifs retenus par l’établissement.
+                </p>
+                <div className="course-details">
+                  <div>
+                    <h4>Appui aux équipes</h4>
+                    <p>
+                      Aide à l’organisation, à la préparation des documents et
+                      au suivi des actions, en lien avec les exigences applicables.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+        </RoutePage>
+
+        {(page === "expertises" || page === "archives") && (
         <section aria-labelledby="expertise-title" className="expertise-section" id="expertises">
           <div className="section-shell">
             <div className="section-heading">
               <div>
-                <p className="section-kicker">Nos activités</p>
+                <p className="section-kicker">
+                  {page === "archives" ? "Archives & gestion documentaire" : "Nos activités"}
+                </p>
                 <h2 id="expertise-title">
-                  Nos domaines d’intervention, au service de votre <em>organisation.</em>
+                  {page === "archives"
+                    ? <>Organiser et valoriser votre <em>information.</em></>
+                    : <>Nos domaines d’intervention, au service de votre <em>organisation.</em></>}
                 </h2>
               </div>
               <p>
-                Nos cinq activités principales, présentées dans leur périmètre,
-                avec des modalités adaptées à vos besoins.
+                {page === "archives"
+                  ? "Découvrez nos services en archivage physique et électronique ainsi qu’en gestion électronique des documents."
+                  : "Nos domaines d’intervention, présentés dans leur périmètre, avec des modalités adaptées à vos besoins."}
               </p>
             </div>
 
             <div className="expertise-grid">
-              {expertiseAreas.map((area) => (
+              {visibleExpertiseAreas.map((area) => (
                 <article className="expertise-card" id={area.id} key={area.number}>
                   <div className="expertise-card-top">
                     <span className="expertise-number">{area.number}</span>
@@ -418,7 +503,9 @@ function App() {
             </div>
           </div>
         </section>
+        )}
 
+        <RoutePage page="training" currentPage={page}>
         <section
           aria-labelledby="training-title"
           className="training-section"
@@ -470,7 +557,9 @@ function App() {
             </p>
           </div>
         </section>
+        </RoutePage>
 
+        <RoutePage page="about" currentPage={page}>
         <section aria-labelledby="method-title" className="method-section" id="approche">
           <div className="section-shell method-layout">
             <div>
@@ -508,7 +597,9 @@ function App() {
             </ol>
           </div>
         </section>
+        </RoutePage>
 
+        <RoutePage page="health" currentPage={page}>
         <section
           aria-labelledby="health-title"
           className="health-platform-section"
@@ -518,32 +609,31 @@ function App() {
             <div className="health-platform-copy">
               <p className="section-kicker">Établissements de santé</p>
               <h2 id="health-title">
-                Votre clinique est-elle prête pour le dispositif de sécurité des patients ?
+                Des dispositifs de santé adaptés à chaque établissement.
               </h2>
-              <p className="health-effective-date">Depuis juillet 2025</p>
               <p>
-                Le dispositif de l’ARS relatif à la sécurité des patients
-                s’applique aux formations sanitaires publiques et privées.
-                Des évaluateurs de l’ARS suivent sa mise en œuvre.
-              </p>
-              <p>
-                HOUEDONOU &amp; FILS accompagne les établissements de santé dans
-                la préparation à ce dispositif.
+                Les besoins varient selon les activités, les équipes et
+                l’organisation de chaque structure. HOUEDONOU &amp; FILS
+                accompagne les établissements dans l’identification et
+                l’organisation de dispositifs adaptés à leur fonctionnement.
               </p>
             </div>
             <div className="health-sector-card">
-              <span className="health-card-label">Accompagnement santé</span>
+              <span className="health-card-label">Organisation et sécurité des soins</span>
               <span className="health-card-title">
-                Établissements de santé de premier contact
+                Des dispositifs adaptés à votre établissement
               </span>
               <span className="health-card-divider" />
               <span className="health-card-description">
-                Dispositif de l’ARS pour la sécurité des patients
+                Procédures, suivi des actions et accompagnement des équipes,
+                selon vos besoins et les exigences applicables.
               </span>
             </div>
           </div>
         </section>
+        </RoutePage>
 
+        <RoutePage page="faq" currentPage={page}>
         <section aria-labelledby="faq-title" className="faq-section" id="faq">
           <div className="section-shell faq-layout">
             <div>
@@ -562,7 +652,9 @@ function App() {
             </div>
           </div>
         </section>
+        </RoutePage>
 
+        <RoutePage page="contact" currentPage={page}>
         <section aria-labelledby="contact-title" className="contact-section" id="contact">
           <div className="section-shell contact-layout">
             <div className="contact-copy">
@@ -611,8 +703,9 @@ function App() {
                 Domaine concerné *
                 <select defaultValue="" name="topic" required>
                   <option disabled value="">Choisir un domaine</option>
-                  <option>Protection des données personnelles</option>
-                  <option>Accompagnement relatif à l’ARS et à l’APDP</option>
+                  <option>Conformité APDP</option>
+                  <option>Conformité ARS</option>
+                  <option>Dispositifs adaptés aux établissements de santé</option>
                   <option>Notre offre de formation</option>
                   <option>Formation à l’archivage physique et électronique</option>
                   <option>Gestion électronique des documents</option>
@@ -636,24 +729,35 @@ function App() {
             </form>
           </div>
         </section>
+        </RoutePage>
 
+        {page === "not-found" && (
+          <section className="intro-section">
+            <div className="section-shell">
+              <h1>Page introuvable</h1>
+              <p>Cette page n’existe pas ou a été déplacée.</p>
+              <a className="button button-dark" href="/">Retour à l’accueil</a>
+            </div>
+          </section>
+        )}
       </main>
 
       <footer className="site-footer">
-        <a aria-label="HOUEDONOU & FILS — accueil" className="footer-brand" href="#accueil">
+        <a aria-label="HOUEDONOU & FILS — accueil" className="footer-brand" href="/">
           <span aria-hidden="true" className="footer-logo-crop">
             <img src="/houedonou-fils-logo.jpg" alt="" />
           </span>
           <span>HOUEDONOU <span>&amp; FILS</span></span>
         </a>
         <div className="footer-links">
-          <a href="#a-propos">À propos</a>
-          <a href="#assistance">Données personnelles</a>
-          <a href="#archivage">Archives &amp; GED</a>
-          <a href="#formations">Formations</a>
-          <a href="#sante">Santé</a>
-          <a href="#contact">Contact</a>
-          <a href="#faq">FAQ</a>
+          <a href="/a-propos">À propos</a>
+          <a href="/expertises">Expertises</a>
+          <a href="/conformite-apdp">Conformité APDP</a>
+          <a href="/conformite-ars">Conformité ARS</a>
+          <a href="/formations">Formations</a>
+          <a href="/sante">Santé</a>
+          <a href="/contact">Contact</a>
+          <a href="/faq">FAQ</a>
         </div>
         <p className="footer-copyright">
           © {new Date().getFullYear()} HOUEDONOU &amp; FILS. Tous droits réservés.
