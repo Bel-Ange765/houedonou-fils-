@@ -145,19 +145,18 @@ const legalPages = {
   cookies: {
     title: "Gestion des cookies",
     intro:
-      "Le code actuel du site ne configure aucun cookie de mesure d’audience ou de publicité.",
+      "Informations sur les cookies et les moyens de les gérer lors de votre navigation sur le site HOUEDONOU & FILS.",
     sections: [
       {
-        title: "État actuel",
+        title: "Comprendre les cookies",
         paragraphs: [
-          "Aucun réglage de consentement pour des cookies optionnels n’est actuellement proposé par le site. Si des outils ou cookies optionnels sont ajoutés, cette page devra être mise à jour et les choix correspondants présentés avant leur activation.",
+          "Un cookie est un petit fichier texte enregistré sur votre terminal lors de la consultation d’un site. Il peut être conservé pendant votre visite (cookie de session) ou lors de visites ultérieures (cookie persistant). Un cookie propriétaire est déposé par le site consulté ; un cookie tiers provient d’un autre domaine.",
         ],
       },
       {
-        title: "Contrôle dans le navigateur",
+        title: "Gérer les cookies dans votre navigateur",
         paragraphs: [
-          "Vous pouvez consulter, bloquer ou supprimer les cookies depuis les paramètres de votre navigateur. Les étapes dépendent du navigateur utilisé ; consultez son aide pour les instructions correspondantes.",
-          "La présence éventuelle de cookies techniques liés à l’hébergement doit être vérifiée à partir de la configuration effective du service Hostinger.",
+          "Vous pouvez consulter, bloquer ou supprimer les cookies depuis les paramètres de votre navigateur. Les modalités varient selon le navigateur ; consultez son aide pour connaître les étapes à suivre.",
         ],
       },
     ],
@@ -372,12 +371,48 @@ function LegalInformationPage({ page }) {
   const content = legalPages[page];
 
   return (
-    <section aria-labelledby="legal-page-title" className="legal-page">
+    <section
+      aria-labelledby="legal-page-title"
+      className={`legal-page${page === "cookies" ? " legal-page--cookies" : ""}`}
+    >
       <div className="section-shell legal-page-shell">
         <p className="section-kicker">HOUEDONOU &amp; FILS</p>
         <h1 id="legal-page-title">{content.title}</h1>
         <p className="legal-page-intro">{content.intro}</p>
-        <div className="legal-sections">
+        {page === "cookies" && (
+          <aside
+            aria-labelledby="cookie-status-title"
+            className="cookie-status"
+          >
+            <div className="cookie-status-summary">
+              <p className="cookie-status-label">Situation actuelle</p>
+              <h2 id="cookie-status-title">
+                Aucun outil de mesure d’audience ou de publicité n’est configuré.
+              </h2>
+              <p>
+                Le site ne propose pas de panneau de consentement pour des cookies
+                optionnels.
+              </p>
+            </div>
+            <dl className="cookie-status-list">
+              <div>
+                <dt>Mesure d’audience</dt>
+                <dd>Non configurée</dd>
+              </div>
+              <div>
+                <dt>Publicité</dt>
+                <dd>Non configurée</dd>
+              </div>
+              <div>
+                <dt>Gestionnaire de consentement</dt>
+                <dd>Non proposé</dd>
+              </div>
+            </dl>
+          </aside>
+        )}
+        <div
+          className={`legal-sections${page === "cookies" ? " legal-sections--cookies" : ""}`}
+        >
           {content.sections.map((section, index) => (
             <section
               aria-labelledby={`legal-section-${page}-${index}`}
