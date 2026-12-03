@@ -66,8 +66,8 @@ const legalPages = {
       {
         title: "Utilisation et transmission",
         paragraphs: [
-          "Ces informations servent à préparer une demande de contact. Le formulaire ouvre l’application de messagerie de l’utilisateur avec un e-mail prérempli ; le site ne transmet ni ne conserve lui-même les données saisies.",
-          `Les données ne sont transmises à HOUEDONOU & FILS que si l’utilisateur choisit d’envoyer l’e-mail à ${contactEmail}. Le traitement et la durée de conservation des messages reçus par la structure sont à compléter.`,
+          `Lorsque vous envoyez le formulaire, les informations saisies sont transmises au serveur du site afin d’adresser votre demande par e-mail à ${contactEmail}. Le site ne les enregistre pas dans une base de données.`,
+          "La durée de conservation des messages reçus dans la messagerie de HOUEDONOU & FILS est à préciser par la structure.",
         ],
       },
       {
@@ -443,6 +443,10 @@ function LegalInformationPage({ page }) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [contactSubmission, setContactSubmission] = useState({
+    status: "idle",
+    message: "",
+  });
   const page = routes[window.location.pathname] ?? "not-found";
   const visibleExpertiseAreas = page === "archives"
     ? expertiseAreas.filter((area) => area.id === "archivage" || area.id === "ged")
@@ -452,23 +456,68 @@ function App() {
     setMenuOpen(false);
   }
 
-  function handleContactSubmit(event) {
+  async function handleContactSubmit(event) {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const subject = `Demande de contact — HOUEDONOU & FILS — ${formData.get("topic")}`;
-    const body = [
-      `Nom : ${formData.get("lastName")}`,
-      `Prénom : ${formData.get("firstName")}`,
-      `Adresse e-mail : ${formData.get("email")}`,
-      formData.get("phone") ? `Téléphone : ${formData.get("phone")}` : "",
-      formData.get("organization") ? `Organisation : ${formData.get("organization")}` : "",
-      `Objet : ${formData.get("topic")}`,
-      "",
-      "Message :",
-      formData.get("message"),
-    ].filter(Boolean).join("\n");
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const payload = {
+      lastName: String(formData.get("lastName") ?? ""),
+      firstName: String(formData.get("firstName") ?? ""),
+      email: String(formData.get("email") ?? ""),
+      phone: String(formData.get("phone") ?? ""),
+      organization: String(formData.get("organization") ?? ""),
+      topic: String(formData.get("topic") ?? ""),
+      message: String(formData.get("message") ?? ""),
+    };
+    const apiBaseUrl =
+      import.meta.env.VITE_CONTACT_API_URL ||
+      (import.meta.env.DEV ? "http://localhost:5000" : "");
 
-    window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    if (!apiBaseUrl) {
+      setContactSubmission({
+        status: "error",
+        message:
+          "L’envoi en ligne n’est pas encore configuré. Vous pouvez nous écrire directement à l’adresse indiquée ci-dessous.",
+      });
+      return;
+    }
+
+    setContactSubmission({ status: "sending", message: "Envoi en cours…" });
+
+    try {
+      const response = await fetch(
+        `${apiBaseUrl.replace(/\/+$/, "")}/api/contact`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        },
+      );
+      const result = await response.json().catch(() => null);
+
+      if (!response.ok) {
+        setContactSubmission({
+          status: "error",
+          message:
+            typeof result?.message === "string"
+              ? result.message
+              : "L’envoi n’a pas abouti. Veuillez réessayer.",
+        });
+        return;
+      }
+
+      form.reset();
+      setContactSubmission({
+        status: "success",
+        message: "Votre message a bien été envoyé à HOUEDONOU & FILS.",
+      });
+    } catch {
+      setContactSubmission({
+        status: "error",
+        message:
+          "Le service d’envoi est momentanément inaccessible. Réessayez ou écrivez-nous directement à l’adresse indiquée ci-dessous.",
+      });
+    }
   }
 
   return (
@@ -959,9 +1008,8 @@ function App() {
               <p className="section-kicker">Contact</p>
               <h2 id="contact-title">Écrire à HOUEDONOU &amp; FILS.</h2>
               <p>
-                Renseignez les champs ci-dessous. Votre application de
-                messagerie s’ouvrira avec un message prérempli que vous pourrez
-                vérifier avant de l’envoyer.
+                Renseignez les champs ci-dessous pour envoyer directement votre
+                demande à HOUEDONOU &amp; FILS.
               </p>
               <address aria-label="Coordonnées de HOUEDONOU & FILS" className="contact-details">
                 <div>
@@ -974,7 +1022,11 @@ function App() {
                 </div>
               </address>
             </div>
-            <form className="contact-form" onSubmit={handleContactSubmit}>
+            <form
+              aria-busy={contactSubmission.status === "sending"}
+              className="contact-form"
+              onSubmit={handleContactSubmit}
+            >
               <div className="contact-form-grid">
                 <label>
                   Nom *
@@ -1016,13 +1068,33 @@ function App() {
                 <textarea minLength={10} name="message" required rows={5} />
               </label>
               <p className="contact-form-note">
-                Le site ne transmet ni ne conserve ces informations. Votre
-                messagerie prépare un e-mail que vous pourrez vérifier et
-                choisir d’envoyer. Évitez d’inclure des données sensibles ou
-                des pièces confidentielles.
+                Votre demande sera transmise par e-mail à HOUEDONOU &amp; FILS.
+                Évitez d’inclure des données sensibles ou des pièces
+                confidentielles. En cas de difficulté, écrivez à{" "}
+                <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
               </p>
-              <button className="button button-dark" type="submit">
-                Préparer mon e-mail <Icon name="arrow" />
+              {contactSubmission.status !== "idle" && (
+                <p
+                  aria-live={
+                    contactSubmission.status === "error" ? "assertive" : "polite"
+                  }
+                  className={`contact-form-feedback contact-form-feedback--${contactSubmission.status}`}
+                  role={
+                    contactSubmission.status === "error" ? "alert" : "status"
+                  }
+                >
+                  {contactSubmission.message}
+                </p>
+              )}
+              <button
+                className="button button-dark"
+                disabled={contactSubmission.status === "sending"}
+                type="submit"
+              >
+                {contactSubmission.status === "sending"
+                  ? "Envoi en cours…"
+                  : "Envoyer mon message"}{" "}
+                <Icon name="arrow" />
               </button>
             </form>
           </div>
